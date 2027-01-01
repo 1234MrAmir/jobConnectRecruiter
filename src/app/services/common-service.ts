@@ -8,9 +8,7 @@ import { Observable } from 'rxjs';
 })
 
 export class CommonService {
-    //    private readonly apiUrl = "https://localhost:7034/api";
-    //     // private readonly apiUrl = "http://find-job.runasp.net/api/Jobs/job-gets";
-    //      //private readonly apiUrl = "/api/Jobs/job-gets";
+   
 
     private readonly apiUrl = isDevMode()
         ? 'https://localhost:7034/api'
