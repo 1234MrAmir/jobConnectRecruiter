@@ -160,7 +160,7 @@ export class CommonService {
 
     // Recruiter Registrataion
     recruiterRegistration(Recruiter: IRecruiterRegister): Observable<IRecruiterRegister> {
-        return this.http.post<IRecruiterRegister>(`${this.apiUrl}/Auth/recruiter-registration/`, Recruiter)
+        return this.http.post<IRecruiterRegister>(`${this.apiUrl}/Auth/recruiter-registration`, Recruiter)
     }
 
     // Recruiter Email and OTP Verification API
