@@ -16,6 +16,7 @@ export class RecruiterCreateCompany {
   recruiterCompany = signal<ICompanyAccountDTO | null>(null);
   selectedLogoFile = signal<File | null>(null);
   companyId = signal<Number>(0);
+  isSaving = signal<boolean>(false);
   constructor(private service: CommonService, private JwtService: JwtService) { };
 
   CompanyForm = new FormGroup({
@@ -110,6 +111,7 @@ export class RecruiterCreateCompany {
       linkedInUrl: comProfileData.linkedinURL ?? '',
     };
 
+    this.isSaving.set(true);
     const formData = new FormData();
     formData.append('CompanyName', companyProfileData.companyName);
     formData.append('Industry', companyProfileData.industry ?? '');
@@ -132,11 +134,12 @@ export class RecruiterCreateCompany {
       next: (res) => {
         if (res) {
            console.log(res);
-           
+           this.isSaving.set(false);
         }
       },
       error: (err) => {
-         console.log(err);         
+         console.log(err);      
+         this.isSaving.set(false);   
       }
     })
   }
