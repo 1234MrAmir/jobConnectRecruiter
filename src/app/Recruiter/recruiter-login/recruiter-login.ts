@@ -32,6 +32,8 @@ export class RecruiterLogin {
   get password() { return this.loginForm.get('password') }
   get roleName() { return this.loginForm.get('roleName') }
 
+  
+
   loginFormSubmit() {
     this.isSubmitted = true;
     if (this.loginForm.invalid || this.isLoggingIn) {
@@ -52,7 +54,7 @@ export class RecruiterLogin {
         if (res?.jwtToken) {
           this.JwtService.setToken(res.jwtToken);
           // console.log('Login Successfully');
-          this.router.navigate(['/recruiter-dashboard']);
+          this.router.navigate(['/recruiter-create-company']);
         } else {
           this.isLoggingIn = false;
           console.log(res);

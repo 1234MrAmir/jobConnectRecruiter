@@ -7,6 +7,7 @@ import { RecruiterDashboard } from './Recruiter/recruiter-dashboard/recruiter-da
 import { RecruiterForgotPassword } from './Recruiter/recruiter-forgot-password/recruiter-forgot-password';
 import { RecruiterForgotPasswordOTPVerification } from './Recruiter/recruiter-forgot-password-otpverification/recruiter-forgot-password-otpverification';
 import { RecruiterNewForgotPasswordAdd } from './Recruiter/recruiter-new-forgot-password-add/recruiter-new-forgot-password-add';
+import { RecruiterCreateCompany } from './Recruiter/recruiter-create-company/recruiter-create-company';
 
 export const routes: Routes = [
      { path: '', component: RecruiterLogin },
@@ -18,5 +19,6 @@ export const routes: Routes = [
     { path: 'recruiter-forgot-password', component: RecruiterForgotPassword },
     { path: 'recruiter-forgot-password-otp-verification', component: RecruiterForgotPasswordOTPVerification },
     { path: 'recruiter-new-forgot-password-add', component: RecruiterNewForgotPasswordAdd },
+    { path: 'recruiter-create-company', component: RecruiterCreateCompany },
     { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

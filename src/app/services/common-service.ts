@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, ICompanyAccountDTO, ICompanyAccountPutRequestDTO, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterProfileDTO, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 
 export class CommonService {
-   
+
 
     private readonly apiUrl = isDevMode()
         ? 'https://localhost:7034/api'
@@ -167,16 +167,31 @@ export class CommonService {
     recruiterEmailOtpVerification(emailOTP: VerifyEmailOtpDto) {
         return this.http.post<VerifyEmailOtpDto>(`${this.apiUrl}/Auth/recruiter-email-otp-verification`, emailOTP);
     }
-    
+
     // Recruiter Account Approval API from Admin Side
-    recruiterAccountApprovalByAdmin(email: string){
+    recruiterAccountApprovalByAdmin(email: string) {
         return this.http.post<any>(`${this.apiUrl}/Auth/recruiter-form-approval-by-admin`, null, {
             params: { email }
         });
     }
 
     // Recruiter Login Post API
-    recruiterLogin(data: IRecruiterLoginDto):Observable<ILoginResponse>{
+    recruiterLogin(data: IRecruiterLoginDto): Observable<ILoginResponse> {
         return this.http.post<ILoginResponse>(`${this.apiUrl}/Auth/recruiter-login`, data)
+    }
+
+    // Recruiter Profile Get API
+    recruiterProfile(userId: Number): Observable<IRecruiterProfileDTO> {
+        return this.http.get<IRecruiterProfileDTO>(`${this.apiUrl}/Auth/recruiter-profile/${userId}`);
+    }
+
+    //Comapny Profile Get API
+    recruiterCompany(companyId: Number): Observable<ICompanyAccountDTO> {
+        return this.http.get<ICompanyAccountDTO>(`${this.apiUrl}/Company/company-profile/${companyId}`)
+    }
+
+    //Company Profile Put API
+    recruiterCompanyCreateProfile(companyId: Number, CompanyData: Partial<ICompanyAccountPutRequestDTO | FormData>): Observable<ICompanyAccountPutRequestDTO> {
+        return this.http.put<ICompanyAccountPutRequestDTO>(`${this.apiUrl}/Company/company-account/${companyId}`, CompanyData)
     }
 }

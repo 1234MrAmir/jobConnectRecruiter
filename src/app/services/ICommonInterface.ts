@@ -298,3 +298,45 @@ export interface IRecruiterLoginDto {
   passwordHash: string,
   roleName : string
 }
+
+export interface IRecruiterProfileDTO {
+  userId: number;
+  fullName: string;
+  email: string;
+  phoneNumber?: string | null;
+  createdAt: string; // ISO date string from ASP.NET Core JSON
+  recruiterProfileId: number;
+  designation?: string | null;
+  profilePhoto?: string | null;
+  companyId: number;
+}
+
+export interface ICompanyAccountDTO {
+  companyId: number;
+  companyName: string;
+  industry?: string | null;
+  companySize?: string | null;
+  companyLogo?: string | null;
+  description?: string | null;
+  websiteUrl?: string | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  officeAddress?: string | null;
+  linkedInUrl?: string | null;
+}
+
+export interface ICompanyAccountPutRequestDTO {
+  companyName: string;
+  industry?: string | null;
+  companySize?: string | null;
+  companyLogo?: string | null;
+  logoFile?: File | null;
+  description?: string | null;
+  websiteUrl?: string | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  officeAddress?: string | null;
+  linkedInUrl?: string | null;
+}
