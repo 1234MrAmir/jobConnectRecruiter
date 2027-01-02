@@ -197,6 +197,6 @@ export class CommonService {
 
     // Recruiter Job Post API
     recruiterJobPost(jobDetails: ICreateJobDTO): Observable<ICreateJobDTO> {
-        return this.http.post<ICreateJobDTO>(`${this.apiUrl}/Jobs/job-posting/`, jobDetails);
+        return this.http.post<ICreateJobDTO>(`${this.apiUrl}/Jobs/job-posting`, jobDetails);
     }
 }

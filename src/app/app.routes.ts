@@ -12,7 +12,7 @@ import { RecruiterCompanyProfile } from './Recruiter/recruiter-company-profile/r
 import { RecruiterPostJob } from './Recruiter/recruiter-post-job/recruiter-post-job';
 
 export const routes: Routes = [
-     { path: '', component: RecruiterLogin },
+    { path: '', component: RecruiterLogin },
     { path: 'recruiter-registration', component: RecruiterRegistration },
     { path: 'recruiter-email-verify', component: RecruiterEmailVerify },
     { path: 'recruiter-registration-successfully', component: RecruiterRegistrationSuccessfully },
