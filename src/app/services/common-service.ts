@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, ICompanyAccountDTO, ICompanyAccountPutRequestDTO, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterProfileDTO, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, ICompanyAccountDTO, ICompanyAccountPutRequestDTO, ICreateJobDTO, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterProfileDTO, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -24,7 +24,7 @@ export class CommonService {
 
     // Get Jobs categories
     getJobCategory(): Observable<IjobCategory[]> {
-        return this.http.get<any>(`${this.apiUrl}/Jobs/job-category`)
+        return this.http.get<IjobCategory[]>(`${this.apiUrl}/Jobs/job-category`)
     }
 
     // Get Job Details By Id
@@ -156,7 +156,7 @@ export class CommonService {
 
 
 
-    //==================== Recruiter Registration ===========================//
+    //==================== Recruiter APIs ===========================//
 
     // Recruiter Registrataion
     recruiterRegistration(Recruiter: IRecruiterRegister): Observable<IRecruiterRegister> {
@@ -185,13 +185,18 @@ export class CommonService {
         return this.http.get<IRecruiterProfileDTO>(`${this.apiUrl}/Auth/recruiter-profile/${userId}`);
     }
 
-    //Comapny Profile Get API
+    // Recruiter Comapny Profile Get API
     recruiterCompany(companyId: Number): Observable<ICompanyAccountDTO> {
         return this.http.get<ICompanyAccountDTO>(`${this.apiUrl}/Company/company-profile/${companyId}`)
     }
 
-    //Company Profile Put API
+    // Recruiter Company Profile Put API
     recruiterCompanyCreateProfile(companyId: Number, CompanyData: Partial<ICompanyAccountPutRequestDTO | FormData>): Observable<ICompanyAccountPutRequestDTO> {
         return this.http.put<ICompanyAccountPutRequestDTO>(`${this.apiUrl}/Company/company-account/${companyId}`, CompanyData)
+    }
+
+    // Recruiter Job Post API
+    recruiterJobPost(jobDetails: ICreateJobDTO): Observable<ICreateJobDTO> {
+        return this.http.post<ICreateJobDTO>(`${this.apiUrl}/Jobs/job-posting/`, jobDetails);
     }
 }

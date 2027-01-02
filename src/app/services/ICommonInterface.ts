@@ -340,3 +340,17 @@ export interface ICompanyAccountPutRequestDTO {
   officeAddress?: string | null;
   linkedInUrl?: string | null;
 }
+
+export interface ICreateJobDTO {
+  companyId: number;
+  categoryId: number;
+  postedByUserId: number;
+  jobTitle: string;
+  description: string;
+  location?: string | null;
+  jobType?: string | null;
+  experienceRequired?: string | null;
+  minSalary?: number | null;
+  maxSalary?: number | null;
+  closingDate?: string | null;
+}

@@ -1,0 +1,234 @@
+<div class="min-h-screen w-full overflow-x-hidden bg-[#e9eaff] font-sans text-[#17164b]">
+
+    <!-- Header -->
+    <header class="relative flex h-[65px] items-center justify-center px-4">
+        <button type="button" class="absolute left-5 top-1/2 -translate-y-1/2 text-[#17164b]">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+            </svg>
+        </button>
+        <h1 class="text-[17px] font-bold">Company Profile</h1>
+    </header>
+
+    @if (isLoadingCompany()) {
+    <app-loading />
+    }
+    @else if(recruiterCompany()){
+    <main class="w-full overflow-hidden rounded-t-[22px] bg-white shadow-[0_-3px_18px_rgba(45,35,130,0.10)]">
+
+        <!-- Cover Image -->
+        <div class="relative h-[185px] w-full">
+            <!-- <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop"
+        alt="Company Building"
+        class="h-full w-full object-cover"
+      /> -->
+            <img [src]="recruiterCompany()?.companyLogo || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop'"
+                alt="Company Building" class="h-full w-full object-cover" />
+
+            <!-- Company Logo -->
+            <div
+                class="absolute -bottom-[39px] left-1/2 z-10 flex h-[82px] w-[82px] -translate-x-1/2 items-center justify-center rounded-full border-[5px] border-white bg-gradient-to-br from-[#5d35f2] to-[#3514c5] shadow-md">
+                <span class="text-[43px] font-bold italic text-white">J</span>
+            </div>
+        </div>
+
+        <!-- Company Identity -->
+        <section class="px-5 pb-4 pt-[43px] text-center">
+            <h2 class="text-[18px] font-extrabold leading-6">
+                {{recruiterCompany()?.companyName}}
+            </h2>
+            <p class="mt-0.5 text-[13px] font-medium text-[#77739e]">
+                Innovate • Build • Grow
+            </p>
+        </section>
+
+        <div class="h-px w-full bg-[#eeedfa]"></div>
+
+        <!-- Company Details -->
+        <section class="px-5 pb-7 pt-4">
+
+            <h3 class="mb-4 text-[16px] font-extrabold">
+                Company Details
+            </h3>
+
+            <div class="space-y-[13px]">
+
+                <!-- Company Name -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#edf0ff] text-[#155b79]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="5" width="16" height="16" rx="2" />
+                            <path d="M9 5V3h6v2M8 10h8M8 14h8M8 18h4" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Company Name</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.companyName}}</p>
+                    </div>
+                </div>
+
+                <!-- Industry -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#edf0ff] text-[#155b79]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="14" rx="2" />
+                            <path d="M8 7V4h8v3M3 12h18" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Industry</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.industry}}</p>
+                    </div>
+                </div>
+
+                <!-- Company Size -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#edf0ff] text-[#155b79]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="10" cy="7" r="4" />
+                            <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Company Size</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.companySize}}</p>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#edf0ff] text-[#155b79]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" />
+                            <path d="M8 9h8M8 13h8M8 17h5" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Description</p>
+                        <p class="mt-0.5 text-[12px] leading-5 text-[#77739e]">
+                            {{recruiterCompany()?.description}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Country -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Country</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.country}}</p>
+                    </div>
+                </div>
+
+                <!-- State -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-11a8 8 0 1 0-16 0c0 7 8 11 8 11Z" />
+                            <circle cx="12" cy="11" r="2.5" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">State</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.state}}</p>
+                    </div>
+                </div>
+
+                <!-- City -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21V7l9-4 9 4v14M3 21h18M8 10h.01M16 10h.01M8 14h.01M16 14h.01M10 21v-4h4v4" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">City</p>
+                        <p class="mt-0.5 text-[12px] text-[#77739e]">{{recruiterCompany()?.city}}</p>
+                    </div>
+                </div>
+
+                <!-- Office Address -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Office Address</p>
+                        <p class="mt-0.5 text-[12px] leading-5 text-[#77739e]">
+                            {{recruiterCompany()?.officeAddress}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Website -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">Website</p>
+                        <a [href]="recruiterCompany()?.websiteUrl" target="_blank"
+                            class="mt-0.5 text-blue-600 underline break-all text-[12px]">
+                            {{recruiterCompany()?.websiteUrl}}
+                        </a>
+                    </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#e5f5f7] text-[#13768a]">
+                        <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.95 18.34H4.98V9.75h2.97v8.59ZM6.46 8.58a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm11.88 9.76h-2.97v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22v4.25H9.39V9.75h2.85v1.17h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.56 1.97 3.56 4.53v4.43Z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[12px] font-bold">LinkedIn</p>
+                        <a [href]="recruiterCompany()?.linkedInUrl"
+                            class="mt-0.5 break-all text-[12px] text-blue-600 underline">
+                            {{recruiterCompany()?.linkedInUrl}}
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    }
+    @else {
+    <app-data-not-available />
+    }
+</div>

@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CommonService } from '../../services/common-service';
 import { JwtService } from '../../services/jwt-service';
 import { ICompanyAccountDTO, ICompanyAccountPutRequestDTO, IRecruiterProfileDTO } from '../../services/ICommonInterface';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -17,7 +18,7 @@ export class RecruiterCreateCompany {
   selectedLogoFile = signal<File | null>(null);
   companyId = signal<Number>(0);
   isSaving = signal<boolean>(false);
-  constructor(private service: CommonService, private JwtService: JwtService) { };
+  constructor(private service: CommonService, private JwtService: JwtService, private router: Router) { };
 
   CompanyForm = new FormGroup({
     comanyName: new FormControl('', Validators.required),
@@ -49,7 +50,7 @@ export class RecruiterCreateCompany {
     this.service.recruiterProfile(id).subscribe({
       next: (res) => {
         if (res) {
-          console.log(res);
+          // console.log(res);
           this.recruiterProfile.set(res);
           this.recruiterCompanyProfile(Number(res.companyId));
           this.companyId.set(Number(res.companyId));
@@ -59,14 +60,13 @@ export class RecruiterCreateCompany {
         console.log(err);
       }
     });
-
-  }
+  };
 
   recruiterCompanyProfile(companyId: Number) {
     this.service.recruiterCompany(Number(companyId)).subscribe({
       next: (res) => {
         if (res) {
-          console.log(res);
+          // console.log(res);
           this.recruiterCompany.set(res);
         }
       },
@@ -133,13 +133,14 @@ export class RecruiterCreateCompany {
     this.service.recruiterCompanyCreateProfile(this.companyId(), formData).subscribe({
       next: (res) => {
         if (res) {
-           console.log(res);
-           this.isSaving.set(false);
+          //  console.log(res);
+          this.isSaving.set(false);
+          this.router.navigate(['recruiter-company-profile']);
         }
       },
       error: (err) => {
-         console.log(err);      
-         this.isSaving.set(false);   
+        console.log(err);
+        this.isSaving.set(false);
       }
     })
   }

@@ -1,0 +1,326 @@
+<div class="min-h-screen w-full overflow-x-hidden bg-[#f5f4ff] font-sans text-[#1b1a3a]">
+
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-20 flex h-[62px] items-center justify-center border-b border-[#ebe9fb] bg-[#f5f4ff]/95 px-5 backdrop-blur">
+        <button type="button"
+            class="absolute left-5 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+            </svg>
+        </button>
+        <h1 class="text-[16px] font-bold">Post a Job</h1>
+    </header>
+
+    <main class="mx-auto w-full max-w-md px-4 pb-8">
+
+        <!-- Hero -->
+        <section
+            class="relative mb-5 mt-4 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#e8e5ff] via-[#e1e5ff] to-[#d9d5ff] px-5 py-5">
+
+            <div class="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/30 blur-2xl"></div>
+            <div class="absolute -bottom-12 left-12 h-28 w-28 rounded-full bg-[#8c7bff]/20 blur-2xl"></div>
+
+            <div class="relative z-10 flex items-center justify-between">
+                <div class="max-w-[65%]">
+                    <span class="rounded-full bg-white/70 px-3 py-1 text-[10px] font-bold tracking-wide text-[#5b43d6]">
+                        RECRUITER PORTAL
+                    </span>
+                    <h2 class="mt-3 text-[21px] font-extrabold leading-[1.25]">
+                        Find Your Next
+                        <span class="text-[#6045e8]">Great Hire!</span>
+                    </h2>
+                    <p class="mt-2 text-[11px] leading-5 text-[#66618d]">
+                        Share an opportunity and connect with talented candidates.
+                    </p>
+                </div>
+
+                <!-- Briefcase Illustration -->
+                <div class="relative mr-1 flex h-[100px] w-[105px] shrink-0 items-center justify-center">
+                    <div
+                        class="absolute left-1/2 top-2 h-6 w-12 -translate-x-1/2 rounded-t-xl border-[5px] border-b-0 border-[#4933d2]">
+                    </div>
+                    <div
+                        class="absolute bottom-3 flex h-[59px] w-[92px] items-center justify-center rounded-xl bg-gradient-to-br from-[#8074ff] via-[#5945ed] to-[#3519bd] shadow-[0_10px_18px_rgba(67,48,195,0.3)]">
+                        <div class="absolute left-0 top-5 h-1.5 w-full bg-[#2916ae]/40"></div>
+                        <div class="z-10 h-3 w-3 rounded-[3px] bg-[#dedbff]"></div>
+                    </div>
+                    <div
+                        class="absolute bottom-1 right-[-5px] z-10 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#e5e2ff] bg-gradient-to-br from-[#7355ff] to-[#4421d9] shadow-md">
+                        <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Heading -->
+        <div class="mb-4 flex items-center justify-between">
+            <div>
+                <h3 class="text-[16px] font-extrabold">Job Information</h3>
+                <p class="mt-1 text-[11px] text-[#85819e]">Enter the details of your job opening</p>
+            </div>
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e9e6ff] text-[#6045e8]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <form [formGroup]="jobPost" (ngSubmit)="jobPostSubmit()"
+            class="rounded-[22px] border border-[#eeecfb] bg-white p-4 shadow-[0_8px_30px_rgba(48,38,120,0.06)]">
+
+            <!-- Job Title -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Job Title <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 transition focus-within:border-[#7461ef] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#7461ef]/10">
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="7" width="18" height="14" rx="2" />
+                        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
+                    </svg>
+                    <input type="text" name="jobTitle" formControlName="jobTitle" required
+                        placeholder="e.g. Angular Developer"
+                        class="w-full bg-transparent text-[12px] text-[#1b1a3a] outline-none placeholder:text-[#aaa7bd]" />
+                </div>
+                @if((isSubmit() || jobTitle?.touched) && jobTitle?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Enter Job Title</div>
+                }
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Job Description <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 py-3 transition focus-within:border-[#7461ef] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#7461ef]/10">
+                    <div class="flex items-start gap-3">
+                        <svg class="mt-0.5 h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                            <path d="M14 2v6h6M8 13h8M8 17h8" />
+                        </svg>
+                        <textarea name="description" formControlName="description" rows="4" required
+                            placeholder="Describe the role, responsibilities and requirements..."
+                            class="w-full resize-none bg-transparent text-[12px] leading-5 outline-none placeholder:text-[#aaa7bd]"></textarea>
+                    </div>
+                </div>
+                @if((isSubmit() || description?.touched) && description?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Enter Job Description</div>
+                }
+            </div>
+
+            <!-- Job Type -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Job Type <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="relative flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 focus-within:border-[#7461ef]">
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                    <select name="jobType" formControlName="jobType" required
+                        class="w-full appearance-none bg-transparent text-[12px] text-[#77738e] outline-none">
+                        <option value="">Select Job Type</option>
+                        <option>Full Time</option>
+                        <option>Part Time</option>
+                        <option>Internship</option>
+                        <option>Contract</option>
+                        <option>Remote</option>
+                    </select>
+                    <svg class="h-4 w-4 text-[#77738e]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </div>
+                @if((isSubmit() || jobType?.touched) && jobType?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Select Job Type</div>
+                }
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Location <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 focus-within:border-[#7461ef]">
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <input type="text" name="location" formControlName="location" required
+                        placeholder="Enter job location"
+                        class="w-full bg-transparent text-[12px] outline-none placeholder:text-[#aaa7bd]" />
+                </div>
+                @if((isSubmit() || location?.touched) && location?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Enter Location</div>
+                }
+            </div>
+            <!-- Job Category -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Job Category <span class="text-[#ef4444]">*</span>
+                </label>
+
+                <div
+                    class="flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 focus-within:border-[#7461ef]">
+
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+
+                    <select name="categoryId" formControlName="categoryId" required
+                        class="w-full bg-transparent text-[12px] text-[#77738e] outline-none">
+                        <option value="">Select Job Category</option>
+                        @for(category of jobCategory(); track category.categoryId){
+                        <option [value]="category.categoryId">{{category.categoryName}}</option>
+                        }
+                    </select>
+
+                </div>
+                @if((isSubmit() || categoryId?.touched) && categoryId?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Select Job Category</div>
+                }
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Experience Required <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 focus-within:border-[#7461ef]">
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                    <select name="experienceRequired" formControlName="experienceRequired" required
+                        class="w-full bg-transparent text-[12px] text-[#77738e] outline-none">
+                        <option value="">Select Experience</option>
+                        <option>Fresher</option>
+                        <option>0-1 Years</option>
+                        <option>1-3 Years</option>
+                        <option>3-5 Years</option>
+                        <option>5-8 Years</option>
+                        <option>8+ Years</option>
+                    </select>
+                </div>
+                @if((isSubmit() || experienceRequired?.touched) && experienceRequired?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Select Experience Required</div>
+                }
+            </div>
+
+            <!-- Salary Range -->
+            <div class="mb-4">
+                <label class="mb-2 block text-[12px] font-bold">Salary Range</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <div
+                            class="flex h-[48px] items-center gap-2 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3 focus-within:border-[#7461ef]">
+                            <svg class="h-[18px] w-[18px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                            <input type="number" name="minSalary" formControlName="minSalary" min="0"
+                                placeholder="Minimum"
+                                class="w-full min-w-0 bg-transparent text-[11px] outline-none placeholder:text-[#aaa7bd]" />
+
+                        </div>
+                        @if((isSubmit() || minSalary?.touched) && minSalary?.hasError('required'))
+                        {
+                        <span class="block text-red-600 text-[12px]">Enter Minimum Salary</span>
+                        }
+                    </div>
+                    <div>
+                        <div
+                            class="flex h-[48px] items-center gap-2 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3 focus-within:border-[#7461ef]">
+                            <svg class="h-[18px] w-[18px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                            <input type="number" name="maxSalary" formControlName="maxSalary" min="0"
+                                placeholder="Maximum"
+                                class="w-full min-w-0 bg-transparent text-[11px] outline-none placeholder:text-[#aaa7bd]" />
+                        </div>
+                        
+                    @if((isSubmit() || maxSalary?.touched) && maxSalary?.hasError('required'))
+                    {
+                    <span class="text-red-600 text-[12px]">Enter Maximum Salary</span>
+                    }
+                    </div>
+                </div>
+
+                <p class="mt-1.5 text-[10px] text-[#9995ad]">Salary amount in INR (₹)</p>
+            </div>
+
+            <!-- Closing Date -->
+            <div class="mb-5">
+                <label class="mb-2 block text-[12px] font-bold">
+                    Application Closing Date <span class="text-[#ef4444]">*</span>
+                </label>
+                <div
+                    class="flex h-[48px] items-center gap-3 rounded-xl border border-[#eae8f5] bg-[#fafaff] px-3.5 focus-within:border-[#7461ef]">
+                    <svg class="h-[19px] w-[19px] shrink-0 text-[#7464d9]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M16 3v4M8 3v4M3 11h18" />
+                    </svg>
+                    <input type="date" name="closingDate" formControlName="closingDate" required
+                        class="w-full bg-transparent text-[12px] text-[#77738e] outline-none" />
+                </div>
+                @if((isSubmit() || closingDate?.touched) && closingDate?.hasError('required'))
+                {
+                <div class="block text-red-600 text-[12px]">Select Application Closing Date</div>
+                }
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" [disabled]="isSaving()"
+                class="flex h-[49px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#684cf3] to-[#4826d9] text-[13px] font-bold text-white shadow-[0_7px_18px_rgba(83,59,219,0.25)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60">
+                @if (isSaving()) {
+                <svg class="h-5 w-5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z" />
+                </svg>
+                <span>Please wait</span>
+                } @else {
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>Publish Job</span>
+                }
+            </button>
+
+            <p class="pt-1 text-center text-[10px] text-[#9995ad]">
+                Review your job details before publishing.
+            </p>
+
+        </form>
+    </main>
+</div>
