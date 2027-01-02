@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, ICompanyAccountDTO, ICompanyAccountPutRequestDTO, ICreateJobDTO, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterProfileDTO, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, ICompanyAccountDTO, ICompanyAccountPutRequestDTO, ICreateJobDTO, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, IJobDTO, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterProfileDTO, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -198,5 +198,20 @@ export class CommonService {
     // Recruiter Job Post API
     recruiterJobPost(jobDetails: ICreateJobDTO): Observable<ICreateJobDTO> {
         return this.http.post<ICreateJobDTO>(`${this.apiUrl}/Jobs/job-posting`, jobDetails);
+    }
+
+    // Recruiter Posted Jobs Get API
+    recruiterJobGet(userId: Number): Observable<IJobDTO[]> {
+        return this.http.get<IJobDTO[]>(`${this.apiUrl}/Jobs/recruiter-get-jobs/${userId}`);
+    }
+
+    // Recruiter Job Closed
+    recruiterJobClosed(jobId:Number){
+        return this.http.patch<any>(`${this.apiUrl}/Jobs/recruiter-job-closed/${jobId}`, null);
+    }
+
+    // Recruiter Job Active
+    recruiterJobActive(jobId:Number){
+        return this.http.patch<any>(`${this.apiUrl}/Jobs/recruiter-job-active/${jobId}`, null);
     }
 }

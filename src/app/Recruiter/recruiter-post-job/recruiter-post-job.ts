@@ -118,7 +118,7 @@ export class RecruiterPostJob {
           });
           this.isSubmit.set(false);
         }
-         this.isSaving.set(false);
+        this.isSaving.set(false);
       },
       error: (err) => {
         console.log(err);

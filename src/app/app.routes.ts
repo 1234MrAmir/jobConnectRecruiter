@@ -10,6 +10,7 @@ import { RecruiterNewForgotPasswordAdd } from './Recruiter/recruiter-new-forgot-
 import { RecruiterCreateCompany } from './Recruiter/recruiter-create-company/recruiter-create-company';
 import { RecruiterCompanyProfile } from './Recruiter/recruiter-company-profile/recruiter-company-profile';
 import { RecruiterPostJob } from './Recruiter/recruiter-post-job/recruiter-post-job';
+import { RecruiterManageJobs } from './Recruiter/recruiter-manage-jobs/recruiter-manage-jobs';
 
 export const routes: Routes = [
     { path: '', component: RecruiterLogin },
@@ -24,5 +25,6 @@ export const routes: Routes = [
     { path: 'recruiter-create-company', component: RecruiterCreateCompany },
     { path: 'recruiter-company-profile', component: RecruiterCompanyProfile },
     { path: 'recruiter-post-job', component: RecruiterPostJob },
+    { path: 'recruiter-manage-jobs', component: RecruiterManageJobs },
     { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

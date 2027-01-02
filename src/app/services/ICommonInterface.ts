@@ -186,18 +186,18 @@ export interface CandidateProfileNew {
   totalExperience?: number | null;
 }
 
-export interface IresetPass{
-  UserId? : Number | null | string ;
-  PasswordHash? : String | null;
-  NewPasswordHash? : String | null;
+export interface IresetPass {
+  UserId?: Number | null | string;
+  PasswordHash?: String | null;
+  NewPasswordHash?: String | null;
 }
 
-export interface newAddPassword{
- email?: string | null;
-  PasswordHash? : String | null;
+export interface newAddPassword {
+  email?: string | null;
+  PasswordHash?: String | null;
 }
 
-export interface ISavedJobPost{
+export interface ISavedJobPost {
   candidateProfileId: Number;
   jobId: Number;
   message?: string;
@@ -226,8 +226,8 @@ export interface IJobApplicationDto {
   candidateProfileId: number;
   resumeId?: number | null;
   coverLetter?: string | null;
-  UserId? : Number | null ;
-  message? : string | null
+  UserId?: Number | null;
+  message?: string | null
 }
 
 export interface IGetJobApplicationDto {
@@ -296,7 +296,7 @@ export interface IRecruiterRegister {
 export interface IRecruiterLoginDto {
   email: string,
   passwordHash: string,
-  roleName : string
+  roleName: string
 }
 
 export interface IRecruiterProfileDTO {
@@ -353,4 +353,20 @@ export interface ICreateJobDTO {
   minSalary?: number | null;
   maxSalary?: number | null;
   closingDate?: string | null;
+}
+
+export interface IJobDTO {
+  jobId: number, 
+  companyId: number;
+  categoryId: number;
+  postedByUserId: number;
+  jobTitle: string;
+  description: string;
+  location?: string | null;
+  jobType?: string | null;
+  experienceRequired?: string | null;
+  minSalary?: number | null;
+  maxSalary?: number | null;
+  closingDate?: string | null;
+  status: string;
 }

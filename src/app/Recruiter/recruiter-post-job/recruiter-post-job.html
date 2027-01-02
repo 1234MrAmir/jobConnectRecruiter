@@ -267,11 +267,11 @@
                                 placeholder="Maximum"
                                 class="w-full min-w-0 bg-transparent text-[11px] outline-none placeholder:text-[#aaa7bd]" />
                         </div>
-                        
-                    @if((isSubmit() || maxSalary?.touched) && maxSalary?.hasError('required'))
-                    {
-                    <span class="text-red-600 text-[12px]">Enter Maximum Salary</span>
-                    }
+
+                        @if((isSubmit() || maxSalary?.touched) && maxSalary?.hasError('required'))
+                        {
+                        <span class="text-red-600 text-[12px]">Enter Maximum Salary</span>
+                        }
                     </div>
                 </div>
 
